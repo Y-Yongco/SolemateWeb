@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="utf-8"?><Database Name="SolemateDB" Class="SolemateDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=localhost;Initial Catalog=SolemateDB;Integrated Security=True;Trust Server Certificate=True" SettingsObjectName="SolemateSystem.Properties.Settings" SettingsPropertyName="SolemateDBConnectionString1" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.Deliveries" Member="Deliveries">
+    <Type Name="Delivery">
+      <Column Name="DeliveryId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ReceivingNumber" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="DeliverySourceType" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="PurchaseOrderId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RequisitionId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SupplierId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DriverId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ReceivedById" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CheckedById" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DateReceived" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="ShipmentStatus" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Association Name="Delivery_DeliveryItem" Member="DeliveryItems" ThisKey="DeliveryId" OtherKey="DeliveryId" Type="DeliveryItem" />
+      <Association Name="Supplier_Delivery" Member="Supplier" ThisKey="SupplierId" OtherKey="SupplierId" Type="Supplier" IsForeignKey="true" />
+      <Association Name="Employee_Delivery" Member="Employee" ThisKey="CheckedById" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Employee_Delivery1" Member="Employee1" ThisKey="DriverId" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Employee_Delivery2" Member="Employee2" ThisKey="ReceivedById" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="PurchaseOrder_Delivery" Member="PurchaseOrder" ThisKey="PurchaseOrderId" OtherKey="PurchaseOrderId" Type="PurchaseOrder" IsForeignKey="true" />
+      <Association Name="Requisition_Delivery" Member="Requisition" ThisKey="RequisitionId" OtherKey="RequisitionId" Type="Requisition" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Suppliers" Member="Suppliers">
+    <Type Name="Supplier">
+      <Column Name="SupplierId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SupplierName" Type="System.String" DbType="NVarChar(120) NOT NULL" CanBeNull="false" />
+      <Column Name="Address" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="ContactInfo" Type="System.String" DbType="NVarChar(120)" CanBeNull="true" />
+      <Association Name="Supplier_Delivery" Member="Deliveries" ThisKey="SupplierId" OtherKey="SupplierId" Type="Delivery" />
+      <Association Name="Supplier_PurchaseEstimate" Member="PurchaseEstimates" ThisKey="SupplierId" OtherKey="SupplierId" Type="PurchaseEstimate" />
+      <Association Name="Supplier_PurchaseOrder" Member="PurchaseOrders" ThisKey="SupplierId" OtherKey="SupplierId" Type="PurchaseOrder" />
+    </Type>
+  </Table>
+  <Table Name="dbo.DeliveryItems" Member="DeliveryItems">
+    <Type Name="DeliveryItem">
+      <Column Name="DeliveryItemId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DeliveryId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ItemId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="QtyExpected" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="QtyAccepted" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="QtyRejectedOrShort" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ConditionStatus" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="VarianceNotes" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Association Name="DeliveryItem_PurchaseFollowUp" Member="PurchaseFollowUps" ThisKey="DeliveryItemId" OtherKey="DeliveryItemId" Type="PurchaseFollowUp" />
+      <Association Name="Delivery_DeliveryItem" Member="Delivery" ThisKey="DeliveryId" OtherKey="DeliveryId" Type="Delivery" IsForeignKey="true" />
+      <Association Name="Item_DeliveryItem" Member="Item" ThisKey="ItemId" OtherKey="ItemId" Type="Item" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Employees" Member="Employees">
+    <Type Name="Employee">
+      <Column Name="EmployeeId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="FullName" Type="System.String" DbType="NVarChar(120) NOT NULL" CanBeNull="false" />
+      <Column Name="RoleName" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="Employee_Delivery" Member="Deliveries" ThisKey="EmployeeId" OtherKey="CheckedById" Type="Delivery" />
+      <Association Name="Employee_Delivery1" Member="Deliveries1" ThisKey="EmployeeId" OtherKey="DriverId" Type="Delivery" />
+      <Association Name="Employee_Delivery2" Member="Deliveries2" ThisKey="EmployeeId" OtherKey="ReceivedById" Type="Delivery" />
+      <Association Name="Employee_InventoryTransaction" Member="InventoryTransactions" ThisKey="EmployeeId" OtherKey="PerformedById" Type="InventoryTransaction" />
+      <Association Name="Employee_Notification" Member="Notifications" ThisKey="EmployeeId" OtherKey="PerformedById" Type="Notification" />
+      <Association Name="Employee_PurchaseEstimate" Member="PurchaseEstimates" ThisKey="EmployeeId" OtherKey="RecordedById" Type="PurchaseEstimate" />
+      <Association Name="Employee_PurchaseFollowUp" Member="PurchaseFollowUps" ThisKey="EmployeeId" OtherKey="RecordedById" Type="PurchaseFollowUp" />
+      <Association Name="Employee_PurchaseOrder" Member="PurchaseOrders" ThisKey="EmployeeId" OtherKey="ApprovedById" Type="PurchaseOrder" />
+      <Association Name="Employee_PurchaseOrder1" Member="PurchaseOrders1" ThisKey="EmployeeId" OtherKey="PreparedById" Type="PurchaseOrder" />
+      <Association Name="Employee_Requisition" Member="Requisitions" ThisKey="EmployeeId" OtherKey="ApprovedById" Type="Requisition" />
+      <Association Name="Employee_Requisition1" Member="Requisitions1" ThisKey="EmployeeId" OtherKey="RequestedById" Type="Requisition" />
+      <Association Name="Employee_SolemateAccount" Member="SolemateAccounts" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="SolemateAccount" />
+      <Association Name="Employee_SolemateAlert" Member="SolemateAlerts" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="SolemateAlert" />
+    </Type>
+  </Table>
+  <Table Name="dbo.InventoryTransactions" Member="InventoryTransactions">
+    <Type Name="InventoryTransaction">
+      <Column Name="TransactionId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="TransactionType" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="ItemId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="QtyChange" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ReferenceNumber" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="PerformedById" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TransactionTimestamp" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="TriggeredRestockFlag" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="Employee_InventoryTransaction" Member="Employee" ThisKey="PerformedById" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Item_InventoryTransaction" Member="Item" ThisKey="ItemId" OtherKey="ItemId" Type="Item" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Items" Member="Items">
+    <Type Name="Item">
+      <Column Name="ItemId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ItemName" Type="System.String" DbType="NVarChar(120) NOT NULL" CanBeNull="false" />
+      <Column Name="UnitOfMeasure" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="DefaultUnitCost" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="RestockThreshold" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CurrentStockQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="Item_DeliveryItem" Member="DeliveryItems" ThisKey="ItemId" OtherKey="ItemId" Type="DeliveryItem" />
+      <Association Name="Item_InventoryTransaction" Member="InventoryTransactions" ThisKey="ItemId" OtherKey="ItemId" Type="InventoryTransaction" />
+      <Association Name="Item_Notification" Member="Notifications" ThisKey="ItemId" OtherKey="ItemId" Type="Notification" />
+      <Association Name="Item_PurchaseEstimate" Member="PurchaseEstimates" ThisKey="ItemId" OtherKey="ItemId" Type="PurchaseEstimate" />
+      <Association Name="Item_PurchaseOrderItem" Member="PurchaseOrderItems" ThisKey="ItemId" OtherKey="ItemId" Type="PurchaseOrderItem" />
+      <Association Name="Item_RequisitionItem" Member="RequisitionItems" ThisKey="ItemId" OtherKey="ItemId" Type="RequisitionItem" />
+      <Association Name="Item_SolemateRestock" Member="SolemateRestocks" ThisKey="ItemId" OtherKey="ItemId" Type="SolemateRestock" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Notifications" Member="Notifications">
+    <Type Name="Notification">
+      <Column Name="NotificationId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Title" Type="System.String" DbType="NVarChar(140) NOT NULL" CanBeNull="false" />
+      <Column Name="Message" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="Category" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="ReferenceNumber" Type="System.String" DbType="NVarChar(60)" CanBeNull="true" />
+      <Column Name="ItemId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="PerformedById" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IsRead" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="TargetRole" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Association Name="Employee_Notification" Member="Employee" ThisKey="PerformedById" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Item_Notification" Member="Item" ThisKey="ItemId" OtherKey="ItemId" Type="Item" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PurchaseEstimates" Member="PurchaseEstimates">
+    <Type Name="PurchaseEstimate">
+      <Column Name="EstimateId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SupplierId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ItemId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RequisitionId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Qty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="UnitCost" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="VendorReference" Type="System.String" DbType="NVarChar(80) NOT NULL" CanBeNull="false" />
+      <Column Name="RecordedById" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RecordedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="PurchaseOrderId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Item_PurchaseEstimate" Member="Item" ThisKey="ItemId" OtherKey="ItemId" Type="Item" IsForeignKey="true" />
+      <Association Name="Employee_PurchaseEstimate" Member="Employee" ThisKey="RecordedById" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Supplier_PurchaseEstimate" Member="Supplier" ThisKey="SupplierId" OtherKey="SupplierId" Type="Supplier" IsForeignKey="true" />
+      <Association Name="PurchaseOrder_PurchaseEstimate" Member="PurchaseOrder" ThisKey="PurchaseOrderId" OtherKey="PurchaseOrderId" Type="PurchaseOrder" IsForeignKey="true" />
+      <Association Name="Requisition_PurchaseEstimate" Member="Requisition" ThisKey="RequisitionId" OtherKey="RequisitionId" Type="Requisition" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PurchaseFollowUps" Member="PurchaseFollowUps">
+    <Type Name="PurchaseFollowUp">
+      <Column Name="FollowUpId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DeliveryItemId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ActionType" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="Notes" Type="System.String" DbType="NVarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="RecordedById" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RecordedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Association Name="DeliveryItem_PurchaseFollowUp" Member="DeliveryItem" ThisKey="DeliveryItemId" OtherKey="DeliveryItemId" Type="DeliveryItem" IsForeignKey="true" />
+      <Association Name="Employee_PurchaseFollowUp" Member="Employee" ThisKey="RecordedById" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PurchaseOrderItems" Member="PurchaseOrderItems">
+    <Type Name="PurchaseOrderItem">
+      <Column Name="PoItemId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PurchaseOrderId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ItemId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="QtyOrdered" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="UnitCost" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+      <Column Name="QtyReceivedCumulative" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RemainingUndeliveredQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="Item_PurchaseOrderItem" Member="Item" ThisKey="ItemId" OtherKey="ItemId" Type="Item" IsForeignKey="true" />
+      <Association Name="PurchaseOrder_PurchaseOrderItem" Member="PurchaseOrder" ThisKey="PurchaseOrderId" OtherKey="PurchaseOrderId" Type="PurchaseOrder" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PurchaseOrders" Member="PurchaseOrders">
+    <Type Name="PurchaseOrder">
+      <Column Name="PurchaseOrderId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="PoNumber" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="OrderDate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="SupplierId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="PreparedById" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ApprovedById" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BudgetValidated" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="ApprovalStatus" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="PoStatus" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="RequisitionId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AvailableBudget" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="ApprovalLimit" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="ReviewNotes" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="IssuedAt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Association Name="PurchaseOrder_Delivery" Member="Deliveries" ThisKey="PurchaseOrderId" OtherKey="PurchaseOrderId" Type="Delivery" />
+      <Association Name="PurchaseOrder_PurchaseEstimate" Member="PurchaseEstimates" ThisKey="PurchaseOrderId" OtherKey="PurchaseOrderId" Type="PurchaseEstimate" />
+      <Association Name="PurchaseOrder_PurchaseOrderItem" Member="PurchaseOrderItems" ThisKey="PurchaseOrderId" OtherKey="PurchaseOrderId" Type="PurchaseOrderItem" />
+      <Association Name="Employee_PurchaseOrder" Member="Employee" ThisKey="ApprovedById" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Employee_PurchaseOrder1" Member="Employee1" ThisKey="PreparedById" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Supplier_PurchaseOrder" Member="Supplier" ThisKey="SupplierId" OtherKey="SupplierId" Type="Supplier" IsForeignKey="true" />
+      <Association Name="Requisition_PurchaseOrder" Member="Requisition" ThisKey="RequisitionId" OtherKey="RequisitionId" Type="Requisition" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.RequisitionItems" Member="RequisitionItems">
+    <Type Name="RequisitionItem">
+      <Column Name="RequisitionItemId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="RequisitionId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ItemId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="SizeColorSpec" Type="System.String" DbType="NVarChar(80)" CanBeNull="true" />
+      <Column Name="QtyRequested" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="QtyReleased" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="StockAvailableFlag" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="Item_RequisitionItem" Member="Item" ThisKey="ItemId" OtherKey="ItemId" Type="Item" IsForeignKey="true" />
+      <Association Name="Requisition_RequisitionItem" Member="Requisition" ThisKey="RequisitionId" OtherKey="RequisitionId" Type="Requisition" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Requisitions" Member="Requisitions">
+    <Type Name="Requisition">
+      <Column Name="RequisitionId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="RequisitionNumber" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="RequestDate" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="RequestedById" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ApprovedById" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Reason" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Column Name="ApprovalStatus" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="FulfillmentStatus" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="Remarks" Type="System.String" DbType="NVarChar(255)" CanBeNull="true" />
+      <Association Name="Requisition_Delivery" Member="Deliveries" ThisKey="RequisitionId" OtherKey="RequisitionId" Type="Delivery" />
+      <Association Name="Requisition_PurchaseEstimate" Member="PurchaseEstimates" ThisKey="RequisitionId" OtherKey="RequisitionId" Type="PurchaseEstimate" />
+      <Association Name="Requisition_PurchaseOrder" Member="PurchaseOrders" ThisKey="RequisitionId" OtherKey="RequisitionId" Type="PurchaseOrder" />
+      <Association Name="Requisition_RequisitionItem" Member="RequisitionItems" ThisKey="RequisitionId" OtherKey="RequisitionId" Type="RequisitionItem" />
+      <Association Name="Requisition_SolemateRestock" Member="SolemateRestocks" ThisKey="RequisitionId" OtherKey="RequisitionId" Type="SolemateRestock" />
+      <Association Name="Employee_Requisition" Member="Employee" ThisKey="ApprovedById" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+      <Association Name="Employee_Requisition1" Member="Employee1" ThisKey="RequestedById" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SolemateAccounts" Member="SolemateAccounts">
+    <Type Name="SolemateAccount">
+      <Column Name="AccountId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="EmployeeId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Username" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="PasswordHash" Type="System.String" DbType="NVarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="PasswordSalt" Type="System.String" DbType="NVarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="IsLocked" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="Employee_SolemateAccount" Member="Employee" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SolemateAlerts" Member="SolemateAlerts">
+    <Type Name="SolemateAlert">
+      <Column Name="AlertId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="EmployeeId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Message" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Association Name="Employee_SolemateAlert" Member="Employee" ThisKey="EmployeeId" OtherKey="EmployeeId" Type="Employee" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SolemateRestocks" Member="SolemateRestocks">
+    <Type Name="SolemateRestock">
+      <Column Name="RestockId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="RequisitionId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ItemId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="QuantityNeeded" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="QuantityReceived" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Status" Type="System.String" DbType="NVarChar(30) NOT NULL" CanBeNull="false" />
+      <Association Name="Item_SolemateRestock" Member="Item" ThisKey="ItemId" OtherKey="ItemId" Type="Item" IsForeignKey="true" />
+      <Association Name="Requisition_SolemateRestock" Member="Requisition" ThisKey="RequisitionId" OtherKey="RequisitionId" Type="Requisition" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.SolemateWorkflowLog" Member="SolemateWorkflowLogs">
+    <Type Name="SolemateWorkflowLog">
+      <Column Name="LogId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="NVarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="ModuleName" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="PerformedById" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.vw_PurchasingNeeds" Member="vw_PurchasingNeeds">
+    <Type Name="vw_PurchasingNeed">
+      <Column Name="RequisitionId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Source" Type="System.String" DbType="NVarChar(40) NOT NULL" CanBeNull="false" />
+      <Column Name="ItemId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ItemName" Type="System.String" DbType="NVarChar(120) NOT NULL" CanBeNull="false" />
+      <Column Name="CurrentStockQty" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RestockThreshold" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="OutstandingRequest" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="IncomingQty" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SuggestedQty" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="DefaultUnitCost" Type="System.Decimal" DbType="Decimal(12,2) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Function Name="dbo.usp_AddPurchaseOrderItem" Method="usp_AddPurchaseOrderItem">
+    <Parameter Name="PurchaseOrderId" Parameter="purchaseOrderId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ItemId" Parameter="itemId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="QtyOrdered" Parameter="qtyOrdered" Type="System.Int32" DbType="Int" />
+    <Parameter Name="UnitCost" Parameter="unitCost" Type="System.Decimal" DbType="Decimal(12,2)" />
+    <Parameter Name="PerformedById" Parameter="performedById" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.usp_ValidatePurchaseBudget" Method="usp_ValidatePurchaseBudget">
+    <Parameter Name="PurchaseOrderId" Parameter="purchaseOrderId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ReviewerId" Parameter="reviewerId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="BudgetValidated" Parameter="budgetValidated" Type="System.Boolean" DbType="Bit" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.usp_CancelPurchaseOrder" Method="usp_CancelPurchaseOrder">
+    <Parameter Name="PurchaseOrderId" Parameter="purchaseOrderId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ReviewerId" Parameter="reviewerId" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.usp_CreateDelivery" Method="usp_CreateDelivery">
+    <Parameter Name="ReceivingNumber" Parameter="receivingNumber" Type="System.String" DbType="NVarChar(40)" />
+    <Parameter Name="DeliverySourceType" Parameter="deliverySourceType" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="PurchaseOrderId" Parameter="purchaseOrderId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="RequisitionId" Parameter="requisitionId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SupplierId" Parameter="supplierId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="DriverId" Parameter="driverId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ReceivedById" Parameter="receivedById" Type="System.Int32" DbType="Int" />
+    <Parameter Name="DateReceived" Parameter="dateReceived" Type="System.DateTime" DbType="Date" />
+    <ElementType Name="usp_CreateDeliveryResult">
+      <Column Name="CreatedDeliveryId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_CreateDeliveryHeader" Method="usp_CreateDeliveryHeader">
+    <Parameter Name="ReceivingNumber" Parameter="receivingNumber" Type="System.String" DbType="NVarChar(40)" />
+    <Parameter Name="DeliverySourceType" Parameter="deliverySourceType" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="PurchaseOrderId" Parameter="purchaseOrderId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="RequisitionId" Parameter="requisitionId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SupplierId" Parameter="supplierId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ReceivedById" Parameter="receivedById" Type="System.Int32" DbType="Int" />
+    <Parameter Name="DateReceived" Parameter="dateReceived" Type="System.DateTime" DbType="Date" />
+    <ElementType Name="usp_CreateDeliveryHeaderResult">
+      <Column Name="CreatedDeliveryId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_CreateDraftFromEstimate" Method="usp_CreateDraftFromEstimate">
+    <Parameter Name="EstimateId" Parameter="estimateId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="PoNumber" Parameter="poNumber" Type="System.String" DbType="NVarChar(40)" />
+    <Parameter Name="ActorId" Parameter="actorId" Type="System.Int32" DbType="Int" />
+    <ElementType Name="usp_CreateDraftFromEstimateResult">
+      <Column Name="CreatedPurchaseOrderId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_CreatePurchaseOrder" Method="usp_CreatePurchaseOrder">
+    <Parameter Name="PoNumber" Parameter="poNumber" Type="System.String" DbType="NVarChar(40)" />
+    <Parameter Name="OrderDate" Parameter="orderDate" Type="System.DateTime" DbType="Date" />
+    <Parameter Name="SupplierId" Parameter="supplierId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="PreparedById" Parameter="preparedById" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ItemId" Parameter="itemId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="QtyOrdered" Parameter="qtyOrdered" Type="System.Int32" DbType="Int" />
+    <Parameter Name="UnitCost" Parameter="unitCost" Type="System.Decimal" DbType="Decimal(12,2)" />
+    <Parameter Name="RequisitionId" Parameter="requisitionId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ReturnCreatedId" Parameter="returnCreatedId" Type="System.Boolean" DbType="Bit" />
+    <ElementType Name="usp_CreatePurchaseOrderResult">
+      <Column Name="CreatedPurchaseOrderId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_CreateRequisition" Method="usp_CreateRequisition">
+    <Parameter Name="RequisitionNumber" Parameter="requisitionNumber" Type="System.String" DbType="NVarChar(40)" />
+    <Parameter Name="RequestedById" Parameter="requestedById" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Reason" Parameter="reason" Type="System.String" DbType="NVarChar(255)" />
+    <Parameter Name="ItemId" Parameter="itemId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SizeColorSpec" Parameter="sizeColorSpec" Type="System.String" DbType="NVarChar(80)" />
+    <Parameter Name="QtyRequested" Parameter="qtyRequested" Type="System.Int32" DbType="Int" />
+    <ElementType Name="usp_CreateRequisitionResult">
+      <Column Name="CreatedRequisitionId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_FinalizeDelivery" Method="usp_FinalizeDelivery">
+    <Parameter Name="DeliveryId" Parameter="deliveryId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="FinalShipmentStatus" Parameter="finalShipmentStatus" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="AdminId" Parameter="adminId" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.usp_FulfillRequisitionStock" Method="usp_FulfillRequisitionStock">
+    <Parameter Name="RequisitionId" Parameter="requisitionId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ActorId" Parameter="actorId" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.usp_LogDeliveryDiscrepancy" Method="usp_LogDeliveryDiscrepancy">
+    <Parameter Name="DeliveryId" Parameter="deliveryId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ItemId" Parameter="itemId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="DiscrepancyNotes" Parameter="discrepancyNotes" Type="System.String" DbType="NVarChar(255)" />
+    <Parameter Name="PerformedById" Parameter="performedById" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.usp_MarkPurchaseOrderIssued" Method="usp_MarkPurchaseOrderIssued">
+    <Parameter Name="PurchaseOrderId" Parameter="purchaseOrderId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ActorId" Parameter="actorId" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.usp_ProcessInventoryTransaction" Method="usp_ProcessInventoryTransaction">
+    <Parameter Name="TransactionType" Parameter="transactionType" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="ItemId" Parameter="itemId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Quantity" Parameter="quantity" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ReferenceNumber" Parameter="referenceNumber" Type="System.String" DbType="NVarChar(60)" />
+    <Parameter Name="PerformedById" Parameter="performedById" Type="System.Int32" DbType="Int" />
+    <ElementType Name="usp_ProcessInventoryTransactionResult">
+      <Column Name="UpdatedStockQty" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RestockAlertTriggered" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="PerformedByRole" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_ReceiveDeliveryItem" Method="usp_ReceiveDeliveryItem">
+    <Parameter Name="DeliveryId" Parameter="deliveryId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ItemId" Parameter="itemId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="QtyExpected" Parameter="qtyExpected" Type="System.Int32" DbType="Int" />
+    <Parameter Name="QtyAccepted" Parameter="qtyAccepted" Type="System.Int32" DbType="Int" />
+    <Parameter Name="QtyRejectedOrShort" Parameter="qtyRejectedOrShort" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ConditionStatus" Parameter="conditionStatus" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="VarianceNotes" Parameter="varianceNotes" Type="System.String" DbType="NVarChar(255)" />
+    <Parameter Name="PerformedById" Parameter="performedById" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.usp_RecordPurchaseEstimate" Method="usp_RecordPurchaseEstimate">
+    <Parameter Name="SupplierId" Parameter="supplierId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ItemId" Parameter="itemId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="RequisitionId" Parameter="requisitionId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Qty" Parameter="qty" Type="System.Int32" DbType="Int" />
+    <Parameter Name="UnitCost" Parameter="unitCost" Type="System.Decimal" DbType="Decimal(12,2)" />
+    <Parameter Name="VendorReference" Parameter="vendorReference" Type="System.String" DbType="NVarChar(80)" />
+    <Parameter Name="ActorId" Parameter="actorId" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.usp_RecordPurchaseFollowUp" Method="usp_RecordPurchaseFollowUp">
+    <Parameter Name="DeliveryItemId" Parameter="deliveryItemId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ActionType" Parameter="actionType" Type="System.String" DbType="NVarChar(30)" />
+    <Parameter Name="Notes" Parameter="notes" Type="System.String" DbType="NVarChar(255)" />
+    <Parameter Name="ActorId" Parameter="actorId" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.usp_ReviewPurchaseOrder" Method="usp_ReviewPurchaseOrder">
+    <Parameter Name="PurchaseOrderId" Parameter="purchaseOrderId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ReviewerId" Parameter="reviewerId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="IsApproved" Parameter="isApproved" Type="System.Boolean" DbType="Bit" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.usp_ReviewPurchasingDraft" Method="usp_ReviewPurchasingDraft">
+    <Parameter Name="PurchaseOrderId" Parameter="purchaseOrderId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ActorId" Parameter="actorId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Approve" Parameter="approve" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="AvailableBudget" Parameter="availableBudget" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="ApprovalLimit" Parameter="approvalLimit" Type="System.Decimal" DbType="Decimal(18,2)" />
+    <Parameter Name="Notes" Parameter="notes" Type="System.String" DbType="NVarChar(255)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.usp_ReviewRequisition" Method="usp_ReviewRequisition">
+    <Parameter Name="RequisitionId" Parameter="requisitionId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ReviewerId" Parameter="reviewerId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="IsApproved" Parameter="isApproved" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="Remarks" Parameter="remarks" Type="System.String" DbType="NVarChar(255)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.usp_SaveEmployeeAccount" Method="usp_SaveEmployeeAccount">
+    <Parameter Name="ActorId" Parameter="actorId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="EmployeeId" Parameter="employeeId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="FullName" Parameter="fullName" Type="System.String" DbType="NVarChar(120)" />
+    <Parameter Name="RoleName" Parameter="roleName" Type="System.String" DbType="NVarChar(20)" />
+    <Parameter Name="IsActive" Parameter="isActive" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="Username" Parameter="username" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="PasswordHash" Parameter="passwordHash" Type="System.String" DbType="NVarChar(255)" />
+    <Parameter Name="PasswordSalt" Parameter="passwordSalt" Type="System.String" DbType="NVarChar(255)" />
+    <ElementType Name="usp_SaveEmployeeAccountResult">
+      <Column Name="SavedEmployeeId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.usp_SavePurchasingSupplier" Method="usp_SavePurchasingSupplier">
+    <Parameter Name="ActorId" Parameter="actorId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SupplierId" Parameter="supplierId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Name" Parameter="name" Type="System.String" DbType="NVarChar(120)" />
+    <Parameter Name="Address" Parameter="address" Type="System.String" DbType="NVarChar(255)" />
+    <Parameter Name="Contact" Parameter="contact" Type="System.String" DbType="NVarChar(120)" />
+    <Return Type="System.Int32" />
+  </Function>
+</Database>
